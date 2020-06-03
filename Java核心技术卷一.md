@@ -216,6 +216,67 @@
     有序集合。TreeSet用红黑树实现。
 ### 9.2.6 优先集队列
     使用了堆。堆是一种可以自我调节的二叉树。执行添加删除操作，可以让最小值移动到根，而不必排序。典型事例时任务调度。
+##  9.5 算法
+### 9.5.1 排序与混排
+    列表排序是将元素复制到数组中，再排序。所以要求列表可修改。
+### 9.5.2 二分查找
+    Collections类的binarySearch方法实现二分查找。集合必须已经排好序。只有才有随机访问，二分查找才有意义。
+### 9.5.5 集合与数组的转换
+    数组转集合，用Arrays.asList包装器。
+    `String[] values = ...;
+     HashSet<String> staff = Hash<>(Arrays.asList(values));`
+    集合得到数组，用toArray方法。
+    `Object[] values = staff.toArray();//只能得到Object数组
+     String[] values = staff.toArray(new String[0]);//toArray方法的变体可以得到`
+# 第十四章 并发
+## 14.1 什么是线程
+    Thread.sleep(1000)暂停线程。
+    `Runnable r = () -> {task code};
+     Thread t = new Thread(r);
+     t.start();`
+## 14.2 中断线程
+    interrupt方法可以用来请求终止线程，线程的中断状态将被置位。
+## 14.3 线程状态
+    New（新创建）、Runnable（可运行）、Blocked（被阻塞）、Waiting（等待）、Timed waiting（计时等待）、Terminated（被终止）。
+## 14.4 线程属性
+    线程优先级、守护线程、线程组、处理未捕获异常的处理器。
+### 14.4.1 线程优先级
+    默认情况下，继承父线程的优先级。可用setPriority设置，MIN_ PRIORITY~MAX_PRIORITY。
+    优先级高度依赖于系统。
+### 14.4.2 守护线程
+    设置：t.setDaemon(true)
+    唯一用途是为其他线程服务。，永远不去访问固有资源。
+## 14.5 同步
+    不同线程同时修改一个对象，根据各线程访问数据的次序，可能会产生讹误对象，这一情况称为竞争条件。
+### 14.5.3 锁对象
+    有两种机制防止代码块受并发访问的干扰。synchronized关键字、Java 5引入的ReentrantLock类。
+    myLock.lock();...myLock.unlock();
+### 14.5.4 条件对象
+    使用条件对象来管理那些获得了一个锁但不能做有用工作的线程。
+    `private Condition c = myLock.newCondition();
+     c.await();
+     c.signalAll();`
+    等待获得锁和调用await本质不同。调用await后进入条件对象的等待集，需在另一个线程调用signalAll或signal激活，否则死锁。不会立即激活线程，只是解除线程的阻塞状态。
+### 14.5.5 synchronized关键字
+    锁和条件的关键之处：
+    锁用来保护代码片段，任何时刻只能有一个线程执行被保护代码；
+    锁可以管理试图进入被保护代码段的线程；
+    锁可以拥有一个或多个相关的条件对象；
+    每个条件对象管理那些进入被保护代码段但还不能运行的线程。
+    Lock和Condition接口提供了高度的锁定控制。但大多情况下，可以使用一种嵌入到Java语言内部的机制。每个Java对象都有一个内部锁。如果一个方法用synchronized关键字声明，那么对象的锁将保护整个方法。要调用该方法，线程必须获得内部的对象锁。
+    内部对象锁只有一个相关条件。wait方法添加线程到等待集中，notifyAll/notify方法解除等待线程的阻塞状态。
+    内部锁和条件的局限：
+    不能中断正在试图获得锁的线程；
+    试图获得锁时不能设定超时；
+    每个锁仅有单一条件，不够用。
+### 14.5.6 同步阻塞
+    `synchronized(obj){
+       critical section
+     }`
+### 14.5.7 volatile域
+    volatile关键字为实例域的同步方位提供了一种免锁机制。如果声明一个域为volatile，那么编译器和虚拟机就知道该域时可能被另一个线程并发更新的。
+    不能提供原子性。
+    
 
 
 
