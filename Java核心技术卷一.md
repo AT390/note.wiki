@@ -276,7 +276,29 @@
 ### 14.5.7 volatile域
     volatile关键字为实例域的同步方位提供了一种免锁机制。如果声明一个域为volatile，那么编译器和虚拟机就知道该域时可能被另一个线程并发更新的。
     不能提供原子性。
-    
-
+### 14.5.10 原子性
+    如果有大量线程访问相同的原子值，性能会大幅下降，因为乐观更新需要太多次重试。Java8提供LongAdder和LongAccumulator类解决此问题。
+### 14.5.12 线程局部变量
+    使用ThreadLocal辅助类为各个线程提供各自的实例。
+### 14.5.14 读/写锁
+    ReentrantReadWriteLock类。
+## 14.7 线程安全的集合
+### 14.7.1 高效的映射、集和队列
+    java.util.concurrent包提供了映射、有序集和队列的高效实现：ConcurrentHashMap、ConcurrentSkipListMap、ConcurrentSkipListSet和ConcurrentLinkedQueue。
+    集合返回弱一致性的迭代器。意味着迭代器不一定能反映出它们被构造后所有的修改。
+### 14.7.3 对并发散列映射的批操作
+    Java8对并发散列映射提供了批操作，即使有其他线程在处理映射，这些操作也能安全地执行。
+    有3种操作：
+    搜索（search）为每个键或值提供一个函数，直到函数生成一个非null的结果。然后搜索终止，返回这个结果。
+    归约（reduce）组合所有键或值，这里要使用提供的一个累加函数。
+    forEach为所有键或值提供一个函数。
+    每个操作都有4个版本：
+    operationkeys：处理键。
+    operationValues：处理值。
+    operation：处理键和值。
+    operationEntries：处理Map.Entry对象。
+    对这些操作，需指定参数化阈值。如果包含元素多于阈值，则会并行完成批操作。
+## 14.9 执行器
+    执行器（Executor）类有许多静态工厂方法来构建线程池。
 
 
