@@ -128,4 +128,5 @@ Collectors提供的工厂方法功能：
 # 第十一章 CompletableFuture：组合式异步编程
 ## 11.1 Future接口
 比更底层的Thread更易用。
-要使用Future，只需将耗时操作
+要使用Future，只需将耗时操作封装在一个Callable对象中，再提交给ExecutorService。
+# 第十二章 新的日期和时间API
