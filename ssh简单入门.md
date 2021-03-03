@@ -1,5 +1,5 @@
 # 变量
-1.#!+指定解释器，如#!/bin/bash
+1. #!+指定解释器，如#!/bin/bash
 2.脚本赋值：chmod +x text.sh
 3.使用变量：$name或${name}
 4.只读变量：readonly name
