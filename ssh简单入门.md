@@ -57,15 +57,15 @@
 # 流程控制
 * 1.分支不可为空
 * 2.if格式
-*     if condition
-*     then
-*         command
-*     fi
+     if condition
+     then
+         command
+     fi
 * 3.for格式
-*     for var in 
-*     do
-*         command
-*     done
+     for var in 
+     do
+         command
+     done
 * 3.跳出循环用break，continue
 
 
